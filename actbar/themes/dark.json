@@ -1,0 +1,9 @@
+{
+  "type": "dark",
+  "colors": {
+    "button.foreground": "#F8F8F8",
+    "button.background": "#23d400ff",
+    "button.hoverBackground": "#026EC1",
+    "button.border": "#FFFFFF12"
+  }
+}

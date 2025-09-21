@@ -1,0 +1,155 @@
+{
+  "name": "actbar",
+  "displayName": "actbar",
+  "description": "1",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dynamic Dark Modern",
+        "path": "./themes/dark.json"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorFocus",
+          "command": "copyFilePath",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "when": "explorerFocus",
+          "command": "copyFilePath",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "zero.view2.newFile",
+          "when": "view == zero.view2 && !viewItem",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zero.view2.newFile",
+          "when": "view == zero.view2 &&viewItem == folder",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zero.view2.refresh",
+          "when": "view == zero.view2",
+          "group": "navigation"
+        },
+        {
+          "command": "zero.view2.deleteFile",
+          "when": "view == zero.view2 && viewItem == file",
+          "group": "2_modification"
+        },
+        {
+          "command": "zero.view2.deleteFolder",
+          "when": "view == zero.view2 && viewItem == folder",
+          "group": "2_modification"
+        },
+        {
+          "command": "zero.view2.reName",
+          "when": "view == zero.view2",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "zero",
+          "title": "Hello",
+          "icon": "google.svg"
+        }
+      ]
+    },
+    "views": {
+      "zero": [
+        {
+          "id": "zero.view2",
+          "name": "view"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "zero.view2",
+        "contents": "[openfolder1](command:openfolder1)",
+        "when": "true"
+      }
+    ],
+    "commands": [
+      {
+        "command": "actbar.helloWorld",
+        "title": "Hello"
+      },
+      {
+        "command": "extension.resetButtonStyles",
+        "title": "resetButtonStyles"
+      },
+      {
+        "command": "copyFilePath",
+        "title": "copyFilePath"
+      },
+      {
+        "command": "extension.openFolder",
+        "title": "Open Folder"
+      },
+      {
+        "command": "openfolder1",
+        "title": "openfolder1"
+      },
+      {
+        "command": "zero.view2.newFile",
+        "title": "新建文件"
+      },
+      {
+        "command": "zero.view2.refresh",
+        "title": "刷新"
+      },
+      {
+        "command": "zero.view2.deleteFile",
+        "title": "删除文件"
+      },
+      {
+        "command": "zero.view2.deleteFolder",
+        "title": "删除文件夹"
+      },
+      {
+        "command": "zero.view2.reName",
+        "title": "重命名"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.102.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

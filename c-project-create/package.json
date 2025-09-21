@@ -1,0 +1,166 @@
+{
+  "name": "c-project-create",
+  "displayName": "c-project.create",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:c-project.create",
+    "onCommand:c-project.addFile",
+    "onCommand:c-project.deleteFile",
+    "onCommand:c-project.renameFile",
+    "onCommand:c-project.build",
+    "onCommand:c-project.run",
+    "onCommand:c-project.editBuildOptions",
+    "onCommand:c-project.refreshTree",
+    "onView:cProjectView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "c-project.create",
+        "title": "Create C Project"
+      },
+      {
+        "command": "c-project.addFile",
+        "title": "Add File to Project"
+      },
+      {
+        "command": "c-project.deleteFile",
+        "title": "Delete File",
+        "category": "C Project"
+      },
+      {
+        "command": "c-project.renameFile",
+        "title": "Rename File",
+        "category": "C Project"
+      },
+      {
+        "command": "c-project.build",
+        "title": "Build Project",
+        "category": "C Project"
+      },
+      {
+        "command": "c-project.run",
+        "title": "Build & Run Project",
+        "category": "C Project"
+      },
+      {
+        "command": "c-project.editBuildOptions",
+        "title": "Edit Build Options",
+        "category": "C Project"
+      },
+      {
+        "command": "c-project.refreshTree",
+        "title": "Refresh Project View",
+        "category": "C Project"
+      },
+      {
+        "command": "extension.debugCProject",
+        "title": "Debug C Project"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "c-project-container",
+          "title": "C Projects",
+          "icon": "$(file-code)"
+        }
+      ]
+    },
+    "views": {
+      "c-project-container": [
+        {
+          "id": "cProjectView",
+          "name": "Project Files",
+          "contextualTitle": "C Project Files"
+        },
+        {
+          "id": "cProjectTasks",
+          "name": "Tasks",
+          "contextualTitle": "Project Tasks"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "c-project.refreshTree",
+          "when": "view == cProjectView",
+          "group": "navigation",
+          "icon": "$(refresh)"
+        },
+        {
+          "command": "c-project.addFile",
+          "when": "view == cProjectView",
+          "group": "navigation",
+          "icon": "$(add)"
+        },
+        {
+          "command": "c-project.build",
+          "when": "view == cProjectView",
+          "group": "navigation",
+          "icon": "$(gear)"
+        },
+        {
+          "command": "c-project.run",
+          "when": "view == cProjectView",
+          "group": "navigation",
+          "icon": "$(play)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "c-project.renameFile",
+          "when": "view == cProjectView && viewItem =~ /file-item/",
+          "group": "inline"
+        },
+        {
+          "command": "c-project.deleteFile",
+          "when": "view == cProjectView && viewItem =~ /file-item/",
+          "group": "inline"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "extension.debugCProject",
+          "group": "navigation",
+          "when": "resourceLangId == c"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "extension.debugCProject",
+          "group": "build",
+          "when": "resourceLangId == c"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.102.0",
+    "@typescript-eslint/eslint-plugin": "^8.39.1",
+    "@typescript-eslint/parser": "^8.39.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.33.0",
+    "typescript": "^5.9.2"
+  }
+}
